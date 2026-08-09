@@ -5835,7 +5835,13 @@ async def export_panter_shift_plan(plan_id: str, format: str = Query("excel"), u
             pdf.extend(f"{offset:010d} 00000 n \n".encode())
         pdf.extend(f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_start}\n%%EOF".encode())
         return Response(bytes(pdf), media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="shift-plan-{plan_id}.pdf"'})
-    return Response("\n".join(rows).encode(), media_type="text/csv", headers={"Content-Disposition": f'attachment; filename="shift-plan-{plan_id}.csv"'})
+    # Excel-friendly UTF-8 CSV with BOM (opens cleanly in Excel as .xls download name)
+    csv_body = "\ufeff" + "\n".join(rows)
+    return Response(
+        csv_body.encode("utf-8"),
+        media_type="application/vnd.ms-excel",
+        headers={"Content-Disposition": f'attachment; filename="shift-plan-{plan_id}.xls"'},
+    )
 
 
 @api.get("/panter/admin/inspection-requests", response_model=List[PanterAdminRequestOut])

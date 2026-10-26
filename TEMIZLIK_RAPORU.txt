@@ -1,0 +1,71 @@
+﻿PANTER — GÜNCEL TEMİZLİK RAPORU
+11 Ekim 2026
+
+GÜNCEL TESLİM
+Sıkıştırılmamış PANTER-guvenlik-temiz/ klasörü.
+Önceki PANTER-guvenlik-temiz.zip bu son backend değişikliklerini içermez.
+Orijinal PANTER-main (1).zip değiştirilmedi.
+
+ARŞİVDEN GELEN DOSYALARIN SON DURUMU
+- Aynen korunan: 32 dosya.
+- Güncellenen: 3 dosya (README.md, backend/server.py, backend/requirements.txt).
+- Çıkarılan: 13111 dosya.
+- Güvenlik sitesinin 31 dosyası bayt düzeyinde aynen korundu.
+- Hospira frontend/ ağacı, önbellek, eski tasarım/ortam/test kalıntıları önceki adımda çıkarılmıştı.
+- Dört .env.example dahil tüm özgün ortam dosyaları çıkarılmıştı; yeni ortam dosyası üretilmedi.
+- Dosya bazlı yollar, gerekçeler ve hash değerleri DOSYA_ISLEMLERI.json içindedir.
+
+BU ADIMDA BACKEND'DEN ÇIKARILANLAR
+- Otel, oda, rezervasyon, check-in, misafir yönetimi ve bunların veri modelleri.
+- Otel servis talepleri, departman akışları, otel duyuruları ve otel AI bilgi tabanı.
+- Misafir sohbet orkestrasyonu ve ses çözümleme.
+- Kimlik belgesi, OCR, yüz/eşleşme, canlılık ve kimlik inceleme akışları.
+- Otel demo hesapları, demo oda/rezervasyonlar, demo veri üretimi ve otel veri göçleri.
+- Kişiye özel varsayılan yönetici e-postası, eski yönetici hesabı arama/dönüştürme işlemleri.
+- Yalnızca çıkarılan kodun kullandığı bağımlılıklar (OCR/görüntüleme/AI ve diğer kullanılmayan paketler).
+
+KORUNAN PANTER İŞLEVLERİ
+- E-posta/parola girişi, JWT kimlik doğrulama ve /api/auth/me.
+- Özgün 55 Panter HTTP yöntem/yol tanımı.
+- Teklif, işe alım ve keşif talepleri; CV yükleme/indirme ve durumları.
+- Yönetim istatistikleri, takvim, keşif raporları ve işlem geçmişi.
+- Proje, personel listeleme, vardiya üretme/onay/dışa aktarma, destek görevlendirme.
+- Panter AI bilgi, belge, geri bildirim ve eğitim kaydı uç noktaları.
+- 24 Panter model sınıfının içerikleri değişmedi; ilgili tip tanımları da korundu.
+
+DEĞİŞEN ORTAK NOKTALAR
+- server.py: 6.299 satırdan 1.944 satıra indi (4.355 satır azaltıldı).
+- Gereksinim listesi 9 doğrudan pakete indirildi.
+- Roller: system_admin, operations_manager, staff. Otel seçimi ve misafir rolleri yok.
+- Eski hotel_manager/admin rolü otomatik taşınmaz; ilgili Panter hesapları için bilinçli veri göçü gerekir.
+- Varsayılan DB_NAME artık panter_ops. Önceki veriler bu veritabanına otomatik taşınmaz.
+- Panter sohbet listesi/sayacı panter_chat_messages koleksiyonunu okur; ortak chat_messages okunmaz.
+- Yeni sohbet kayıt API'si veya harici AI entegrasyonu eklenmedi; mevcut kayıt yönetimi korundu.
+- Başlangıç yalnızca ortamdan belirtilen Panter yöneticisini hazırlar; demo kayıt oluşturmaz.
+- Yönetici e-posta/parolası verilmezse yeni yönetici oluşturulmaz.
+- Kod içindeki geliştirme JWT varsayılanı değişmedi; yeni ortam kurulurken JWT_SECRET belirlenmelidir.
+
+DOĞRULAMA
+- 11 API regresyon testi geçti.
+- Gerçek FastAPI istek/yanıt ve model doğrulaması, JWT ve bcrypt kullanıldı.
+- MongoDB sürücüsü ve depolama katmanı bellek içi test nesneleriyle değiştirildi; gerçek DB'ye erişilmedi.
+- 55 Panter yöntem/yol tanımı kaynakla karşılaştırıldı; tümü mevcut.
+- Panter GET uç noktaları boş veri senaryosunda kontrol edildi; beklenen 200/404 yanıtları alındı.
+- Otel/rezervasyon API'leri sunulmuyor; eski roller girişte ve JWT kullanımında reddediliyor.
+- Kaynakta tanımsız global yardımcı kalmadı; Python sözdizimi doğrulandı.
+- security-website/ altındaki 31 dosyanın SHA-256 değerleri başlangıçla eşleşti.
+
+TEST SINIRLARI
+- Bu ortamda yüklü Motor 3.3.1 / PyMongo 4.18.3 eşleşmesi import hatası veriyor.
+- requirements.txt içindeki özgün Motor 3.3.1 / PyMongo 4.5.0 eşleşmesi korundu.
+- Test bağımlılığı indirme girişimi ağ erişiminde başarısız oldu; yükseltilmiş izin isteği otomatik politika tarafından reddedildi.
+- Testler mevcut FastAPI 0.143.0 / Pydantic 2.13.4 / httpx 0.28.1 ile çalıştı; requirements.txt temiz kurulumu doğrulanmadı.
+- Windows test ortamı yerel soket çiftini de engellediği için test koşucusu yalnızca bellek içi coroutine'ler çalıştırdı; tüm gerçek I/O kapalıydı.
+- Canlı MongoDB, web arayüzü üzerinden uçtan uca test ve dağıtım yapılmadı.
+- Hiçbir gerçek veritabanı kaydı silinmedi veya dönüştürülmedi.
+
+DOSYALAR
+- backend/server.py ve backend/requirements.txt güncellendi.
+- backend/requirements-test.txt, backend/tests/test_panter.py, backend/tests/panter_routes.json eklendi.
+- README.md, TEMIZLIK_RAPORU.txt ve DOSYA_ISLEMLERI.json güncellendi; DOGRULAMA.json eklendi.
+- Önceden mevcut backend/venv klasörüne dokunulmadı.

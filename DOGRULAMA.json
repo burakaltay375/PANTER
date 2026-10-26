@@ -1,0 +1,18 @@
+{
+  "tarih": "2026-10-11",
+  "backend_satır_önce": 6299,
+  "backend_satır_sonra": 1944,
+  "korunan_panter_api_tanımı": 55,
+  "test_sayısı": 11,
+  "test_sonucu": "başarılı",
+  "canlı_mongodb_testi": false,
+  "temiz_bağımlılık_kurulumu_testi": false,
+  "test_sınırı": "Bellek içi veritabanı ve Motor yerine test nesnesi; mevcut FastAPI/Pydantic sürümleri kullanıldı.",
+  "site_sha256_eşleşen_dosya_sayısı": 31,
+  "değişen_dosyalar": {
+    "backend/server.py": "179a70b78f82273f6ebbe119515c140d2f2c0e7f41992cb42c9daee2e956485b",
+    "backend/requirements.txt": "50cfb4d5a628b934ca148aee40a923acce45c4a8589fa6f22c6ab67e7a3c53ba",
+    "README.md": "5979b5296df2a6ee5c2f8f4b5488522807ce85751dfa6845c4da8a28e2df3d2d"
+  },
+  "orijinal_zip_sha256": "6305d4e73f08c7f620efb259ab957078659e2e30c7e420d9757a45f4a9bed1a6"
+}

@@ -1,0 +1,36 @@
+# Native Python deployment; no Docker, database creation, migrations or paid services.
+# Importing this Blueprint manually starts an initial deployment.
+services:
+  - type: web
+    name: panter-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: 'off'
+    buildCommand: cd backend && python -m pip install -r requirements.txt
+    startCommand: cd backend && python -m uvicorn server:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-proxy-headers
+    # Existing FastAPI route. Liveness only, not ongoing Redis/Supabase readiness.
+    healthCheckPath: /openapi.json
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHONDONTWRITEBYTECODE
+        value: '1'
+      - key: PYTHONUNBUFFERED
+        value: '1'
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SYSTEM_ADMIN_EMAIL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RATE_LIMIT_REDIS_URL
+        sync: false
+      - key: TRUSTED_PROXY_IPS
+        sync: false
+      - key: CV_BUCKET
+        value: pantercv
